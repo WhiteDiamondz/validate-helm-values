@@ -1,0 +1,15 @@
+- id: validate-helm-values
+  name: Validate Helm values against chart schemas
+  description: >
+    For each non-local release in helmfile.yaml, pulls the chart at its pinned
+    version, generates a JSON schema if the chart does not ship one, patches the
+    schema to forbid unknown keys, then runs helmfile lint for every non-default
+    environment. Requires helm, helmfile, jq, python3 + PyYAML, and the
+    dadav/helm-schema plugin (auto-installed on first run).
+  language: script
+  entry: k8s/scripts/validate-values.sh
+  # Pass the directory containing helmfile.yaml as the first argument.
+  # Defaults to auto-discovery if not set.
+  # args: ["k8s"]
+  pass_filenames: false
+  files: (helmfile\.ya?ml|values\.ya?ml(\.gotmpl)?)
